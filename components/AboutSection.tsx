@@ -4,7 +4,7 @@ export default function AboutSection() {
       <div className="grid-background"></div>
       <div className="container relative z-10">
         <div className="max-w-4xl mx-auto w-full">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-6 break-words">About Pam</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 break-words">About Pam</h2>
           <div className="space-y-4 text-base sm:text-lg leading-relaxed text-charcoal/90 break-words">
             <p>
               An award-winning technology entrepreneur, advisor, and investor. With more than 30 years of experience, I have successfully grown companies from start-up to operational efficiency while consistently driving revenue growth. My unique expertise and vision come from tracking technologies and developing innovative strategies to meet the industry&apos;s demands.

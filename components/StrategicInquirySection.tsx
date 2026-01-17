@@ -1,19 +1,49 @@
 "use client";
 
-import { FormEvent } from "react";
+import { FormEvent, useState } from "react";
 
 export default function StrategicInquirySection() {
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Frontend-only: Form submission handling will be implemented later
-    alert("Thank you for your inquiry. We will be in touch shortly.");
+    if (status === "sending") return;
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const payload = {
+      firstName: String(formData.get("firstName") || ""),
+      lastName: String(formData.get("lastName") || ""),
+      email: String(formData.get("email") || ""),
+      company: String(formData.get("company") || ""),
+      message: String(formData.get("message") || ""),
+    };
+
+    try {
+      setStatus("sending");
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      form.reset();
+      setStatus("success");
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+    }
   };
 
   return (
     <section id="strategic-inquiry" className="section bg-white relative">
       <div className="container relative z-10">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-6 text-center break-words">Let&apos;s Chat</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 text-center break-words">Let&apos;s Chat</h2>
           <p className="text-base sm:text-lg text-charcoal/80 mb-8 text-center break-words">
             Ready to explore how strategic connections can accelerate your venture? Let&apos;s start a conversation.
           </p>
@@ -94,9 +124,13 @@ export default function StrategicInquirySection() {
               />
             </div>
             <div className="text-center">
-              <button type="submit" className="btn-primary">
-                SEND
+              <button type="submit" className="btn-primary" disabled={status === "sending"}>
+                {status === "sending" ? "SENDING..." : "SEND"}
               </button>
+              {status === "success" && <p className="mt-3 text-sm text-emerald-600">Thanks! We will be in touch shortly.</p>}
+              {status === "error" && (
+                <p className="mt-3 text-sm text-red-600">Something went wrong. Please try again or email us directly.</p>
+              )}
             </div>
           </form>
         </div>

@@ -3,7 +3,7 @@ export default function ConnectorsHubSection() {
     <section id="connectors-hub" className="section bg-white relative">
       <div className="container relative z-10">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-6 break-words">Empowering Entrepreneurs</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 break-words">Empowering Entrepreneurs</h2>
           <div className="space-y-4 sm:space-y-6 text-base sm:text-lg leading-relaxed text-charcoal/90 mb-8 text-left break-words">
             <p>
               To build an organization, disrupt an industry, and create innovative products and services, a culture of empowerment is essential. So, when working with start-ups my goal is simple, I don&apos;t try to do the work for the companies I partner with, I empower them to succeed.

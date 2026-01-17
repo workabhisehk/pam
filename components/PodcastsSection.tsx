@@ -42,7 +42,7 @@ export default function PodcastsSection() {
   return (
     <section id="podcasts" className="section bg-[#fafafa] relative">
       <div className="container relative z-10">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 text-center break-words">Podcasts & Videos</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-10 text-center break-words">Podcasts & Videos</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {videos.map((video, index) => (
             <div key={index} className="bg-white rounded-lg overflow-hidden border border-[#e0e0e0] hover:border-lilac transition-all duration-300">

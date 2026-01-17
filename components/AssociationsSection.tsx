@@ -23,7 +23,7 @@ export default function AssociationsSection() {
   return (
     <section id="associations" className="section bg-[#fafafa] relative">
       <div className="container relative z-10">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 text-center break-words">Associations</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-10 text-center break-words">Associations</h2>
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center justify-items-center max-w-4xl mx-auto">
             {companies.map((company, index) => (

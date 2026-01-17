@@ -2,7 +2,7 @@ export default function LinkedInSection() {
   return (
     <section id="linkedin" className="section bg-[#fafafa] relative">
       <div className="container relative z-10">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 text-center break-words">Latest from LinkedIn</h2>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-10 text-center break-words">Latest from LinkedIn</h2>
         <div className="max-w-4xl mx-auto">
           <div className="linkedin-stub">
             <p className="text-lg mb-4">

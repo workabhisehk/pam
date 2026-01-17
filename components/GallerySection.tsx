@@ -65,7 +65,7 @@ export default function GallerySection() {
     <>
       <section id="gallery" className="section bg-white relative">
         <div className="container relative z-10">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 text-center break-words">Gallery</h2>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif mb-10 text-center break-words">Gallery</h2>
           <div className="gallery-grid">
             {galleryItems.map((item, index) => (
               <div

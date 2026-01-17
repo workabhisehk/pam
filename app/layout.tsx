@@ -15,7 +15,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Pamela Cytron | Connecting the Future of Finance",
+  title: {
+    default: "Pamela Cytron | Connecting the Future of Finance",
+    template: "%s | Pamela Cytron",
+  },
   description:
     "Bridging the gap between Banks, Startups, and the visionaries who lead them. Global investor and strategic super-connector in Fintech and WealthTech.",
   keywords: [
